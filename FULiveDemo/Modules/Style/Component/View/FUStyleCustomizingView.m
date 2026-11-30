@@ -8,10 +8,12 @@
 #import "FUStyleCustomizingView.h"
 #import "FUCustomizeSkinView.h"
 #import "FUCustomizeShapeView.h"
+#import <FUBeautyComponent/FUBeautyComponent.h>
 
 @interface FUStyleCustomizingView ()<FUSegmentBarDelegate>
 
 @property (nonatomic, strong) FUSegmentBar *styleSegmentBar;
+@property (nonatomic, strong) FUSegmentBar *faceThinningSegmentBar;
 @property (nonatomic, strong) FUCustomizeSkinView *skinView;
 @property (nonatomic, strong) FUCustomizeShapeView *shapeView;
 
@@ -32,6 +34,7 @@
     if (self) {
         self.viewModel = viewModel;
         [self addSubview:self.styleSegmentBar];
+        [self addSubview:self.faceThinningSegmentBar];
         [self addSubview:self.skinView];
         [self addSubview:self.shapeView];
     }
@@ -75,6 +78,17 @@
 
 #pragma mark - Getters
 
+- (FUSegmentBar *)faceThinningSegmentBar {
+    if (!_faceThinningSegmentBar) {
+        NSBundle *beautyBundle = [NSBundle bundleForClass:[FUBeautyComponentManager class]];
+        NSString *title = [beautyBundle localizedStringForKey:@"瘦脸" value:nil table:@"FUBeautyComponent"];
+        _faceThinningSegmentBar = [[FUSegmentBar alloc] initWithFrame:self.styleSegmentBar.frame titles:@[title] configuration:nil];
+        _faceThinningSegmentBar.userInteractionEnabled = NO;
+        _faceThinningSegmentBar.hidden = YES;
+    }
+    return _faceThinningSegmentBar;
+}
+
 - (FUSegmentBar *)styleSegmentBar {
     if (!_styleSegmentBar) {
         _styleSegmentBar = [[FUSegmentBar alloc] initWithFrame:CGRectMake(0, CGRectGetHeight(self.frame) - FUHeightIncludeBottomSafeArea(49.f), CGRectGetWidth(self.frame), FUHeightIncludeBottomSafeArea(49.f)) titles:@[FULocalizedString(@"skin"), FULocalizedString(@"shape")] configuration:nil];
@@ -111,6 +125,11 @@
     if (!_shapeView) {
         _shapeView = [[FUCustomizeShapeView alloc] initWithFrame:CGRectMake(0, 0, CGRectGetWidth(self.frame), 134) viewModel:self.viewModel.shapeViewModel];
         _shapeView.hidden = YES;
+        __weak typeof(self) weakSelf = self;
+        _shapeView.faceThinningNavigationHandler = ^(BOOL showing) {
+            weakSelf.styleSegmentBar.hidden = showing;
+            weakSelf.faceThinningSegmentBar.hidden = !showing;
+        };
         @FUWeakify(self)
         _shapeView.backHandler = ^{
             @FUStrongify(self)

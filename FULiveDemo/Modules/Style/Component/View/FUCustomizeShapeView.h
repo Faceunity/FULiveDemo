@@ -13,6 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface FUCustomizeShapeView : UIView
 
 @property (nonatomic, copy) void (^backHandler)(void);
+@property (nonatomic, copy, nullable) void (^faceThinningNavigationHandler)(BOOL showing);
 /// 效果开关回调
 @property (nonatomic, copy) void (^effectStatusChangeHander)(BOOL isDisabled);
 
@@ -27,6 +28,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong, readonly) UIImageView *imageView;
 
 @property (nonatomic, strong, readonly) UILabel *textLabel;
+@property (nonatomic, strong, readonly) UIButton *disclosureButton;
 /// 是否允许选择
 @property (nonatomic, assign) BOOL disabled;
 

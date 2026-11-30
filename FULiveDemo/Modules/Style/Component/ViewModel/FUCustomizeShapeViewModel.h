@@ -17,6 +17,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// 当前选中索引，默认为-1
 @property (nonatomic, assign) NSInteger selectedIndex;
+/// 外层瘦脸滑杆对应的子类型索引
+@property (nonatomic, assign, readonly) NSInteger selectedFaceThinningIndex;
 /// 是否关闭效果
 @property (nonatomic, assign, getter=isEffectDisabled) BOOL effectDisabled;
 /// 属性需要根据高低端机适配

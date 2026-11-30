@@ -350,6 +350,7 @@
 		E3ED026728A11790000F28CD /* FUMediaPickerViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = E3ED026628A11790000F28CD /* FUMediaPickerViewController.m */; };
 		E3ED026C28A126CC000F28CD /* FUMediaPickerViewModel.m in Sources */ = {isa = PBXBuildFile; fileRef = E3ED026B28A126CC000F28CD /* FUMediaPickerViewModel.m */; };
 		E3F11EB429A3595F0069135C /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = E3F11EB629A3595F0069135C /* InfoPlist.strings */; };
+		F09200000000000000000004 /* background_blur.bundle in Resources */ = {isa = PBXBuildFile; fileRef = F09200000000000000000003 /* background_blur.bundle */; };
 		F7DA62420A934FE0892A04F9 /* tianxinpai.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 4A2E89D572D04B49A5524484 /* tianxinpai.bundle */; };
 /* End PBXBuildFile section */
 
@@ -843,6 +844,7 @@
 		E3F11EB729A359630069135C /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		E3F11EB829A359640069135C /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		E9F1F94AA483BAD589411157 /* Pods_FULiveDemo.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_FULiveDemo.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		F09200000000000000000003 /* background_blur.bundle */ = {isa = PBXFileReference; lastKnownFileType = file; path = background_blur.bundle; sourceTree = "<group>"; };
 		F4C2310371494D70AC8C2E91 /* lengbaipi.bundle */ = {isa = PBXFileReference; lastKnownFileType = file; path = lengbaipi.bundle; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -1292,6 +1294,7 @@
 		E3447E0528AB84F8008E164C /* Segmentation */ = {
 			isa = PBXGroup;
 			children = (
+				F09200000000000000000003 /* background_blur.bundle */,
 				E3447E1128AB8FF1008E164C /* bg_segment.bundle */,
 				E3447E0B28AB8FE7008E164C /* boyfriend1_740.bundle */,
 				E3447E1028AB8FF0008E164C /* boyfriend2_740.bundle */,
@@ -2339,6 +2342,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F09200000000000000000004 /* background_blur.bundle in Resources */,
 				E3447E1528AB8FF9008E164C /* boyfriend1_740.bundle in Resources */,
 				E3194F5B291E2B4B00F54392 /* animation_icon_21.png in Resources */,
 				E3A58C2528A2754000941101 /* xiongmao.bundle in Resources */,
@@ -2567,13 +2571,9 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-FULiveDemo/Pods-FULiveDemo-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-FULiveDemo/Pods-FULiveDemo-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -2588,13 +2588,9 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-FULiveDemo/Pods-FULiveDemo-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-FULiveDemo/Pods-FULiveDemo-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -2919,7 +2915,7 @@
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = "";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 9011;
+				CURRENT_PROJECT_VERSION = 9020;
 				DEVELOPMENT_TEAM = 35A6KD62ZJ;
 				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -2942,7 +2938,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2965,7 +2961,7 @@
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = "";
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 9011;
+				CURRENT_PROJECT_VERSION = 9020;
 				DEVELOPMENT_TEAM = 35A6KD62ZJ;
 				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = (
@@ -2988,7 +2984,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
-				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

@@ -20,6 +20,7 @@ typedef NS_ENUM(NSUInteger, FUSubMakeupType) {
     FUSubMakeupTypeBlusher,      // 腮红
     FUSubMakeupTypeEyebrow,      // 眉毛
     FUSubMakeupTypeEyeShadow,    // 眼影
+    FUSubMakeupTypeDoubleEyelid, // 双眼皮
     FUSubMakeupTypeEyeliner,     // 眼线
     FUSubMakeupTypeEyelash,      // 睫毛
     FUSubMakeupTypeWocan,        // 卧蚕

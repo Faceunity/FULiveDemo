@@ -57,8 +57,19 @@ typedef NS_ENUM(NSUInteger, FUStyleCustomizingShapeType) {
     FUStyleCustomizingShapeTypeCustomWarpSmallHead,  // 小头
     FUStyleCustomizingShapeTypeCustomWarpEyeOutter,  // 外眼角
     FUStyleCustomizingShapeTypeCustomWarpMouthWidth, // 嘴巴宽度
-    FUStyleCustomizingShapeTypeCustomWarpNoseAlar    // 鼻翼
+    FUStyleCustomizingShapeTypeCustomWarpNoseAlar,   // 鼻翼
+    FUStyleCustomizingShapeTypeCustomWarpNoseBridge,
+    FUStyleCustomizingShapeTypeCustomWarpNoseTip,
+    FUStyleCustomizingShapeTypeLipPout,
+    FUStyleCustomizingShapeTypeCheekLong,
+    FUStyleCustomizingShapeTypeCheekCircle,
+    FUStyleCustomizingShapeTypeCheekOval
 };
 
+
+static inline BOOL FUStyleShapeIsFaceThinning(FUStyleCustomizingShapeType type) {
+    return type == FUStyleCustomizingShapeTypeCheekThinning || type == FUStyleCustomizingShapeTypeCheekLong ||
+        type == FUStyleCustomizingShapeTypeCheekCircle || type == FUStyleCustomizingShapeTypeCheekOval;
+}
 
 #endif /* FUStyleDefine_h */

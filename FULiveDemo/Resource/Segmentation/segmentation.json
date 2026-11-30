@@ -9,6 +9,10 @@
     },
     {
         "type":0,
+        "name":"background_blur"
+    },
+    {
+        "type":0,
         "name":"human_outline_740"
     },
     {

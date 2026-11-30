@@ -40,6 +40,9 @@
         !complection ?: complection();
         return;
     }
+    if (self.willSelectMakeupHandler) {
+        self.willSelectMakeupHandler();
+    }
     if (index == 0) {
         // 卸妆
         [FURenderKit shareRenderKit].makeup = nil;
@@ -131,6 +134,7 @@
         case FUSubMakeupTypePupil:
             index = model.pupilModel.index;
             break;
+        case FUSubMakeupTypeDoubleEyelid:
         case FUSubMakeupTypeWocan:
             index = 0;
             break;
@@ -175,6 +179,7 @@
         case FUSubMakeupTypePupil:
             value = model.pupilModel.value * self.selectedMakeupValue;
             break;
+        case FUSubMakeupTypeDoubleEyelid:
         case FUSubMakeupTypeWocan:
             value = 0;
             break;

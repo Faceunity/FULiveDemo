@@ -187,6 +187,10 @@ static dispatch_once_t onceToken;
 - (FUCombinationMakeupViewModel *)combinationMakeupViewModel {
     if (!_combinationMakeupViewModel) {
         _combinationMakeupViewModel = [[FUCombinationMakeupViewModel alloc] init];
+        __weak typeof(self) weakSelf = self;
+        _combinationMakeupViewModel.willSelectMakeupHandler = ^{
+            [weakSelf.customizedMakeupViewModel clearCustomMakeupItems];
+        };
     }
     return _combinationMakeupViewModel;
 }

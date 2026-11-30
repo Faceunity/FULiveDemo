@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F09200000000000000000011 /* double eyelid01.bundle in Resources */ = {isa = PBXBuildFile; fileRef = F09200000000000000000021 /* double eyelid01.bundle */; };
+		F09200000000000000000012 /* double eyelid02.bundle in Resources */ = {isa = PBXBuildFile; fileRef = F09200000000000000000022 /* double eyelid02.bundle */; };
+		F09200000000000000000013 /* double eyelid03.bundle in Resources */ = {isa = PBXBuildFile; fileRef = F09200000000000000000023 /* double eyelid03.bundle */; };
+		F09200000000000000000014 /* double eyelid04.bundle in Resources */ = {isa = PBXBuildFile; fileRef = F09200000000000000000024 /* double eyelid04.bundle */; };
 		803AD24966A0460F9C56EFC0 /* wocan001.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 8F694B5E22F34F968B256779 /* wocan001.bundle */; };
 		0BF2894E0CDE4BB9ADB4D341 /* wocan002.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 5AE52A93589247F2908CD490 /* wocan002.bundle */; };
 		8AD48DDF7E9D4F59B8034259 /* wocan003.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 402EFFD173064D939E048904 /* wocan003.bundle */; };
@@ -133,6 +137,10 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		F09200000000000000000021 /* double eyelid01.bundle */ = {isa = PBXFileReference; lastKnownFileType = file; path = "double eyelid01.bundle"; sourceTree = "<group>"; };
+		F09200000000000000000022 /* double eyelid02.bundle */ = {isa = PBXFileReference; lastKnownFileType = file; path = "double eyelid02.bundle"; sourceTree = "<group>"; };
+		F09200000000000000000023 /* double eyelid03.bundle */ = {isa = PBXFileReference; lastKnownFileType = file; path = "double eyelid03.bundle"; sourceTree = "<group>"; };
+		F09200000000000000000024 /* double eyelid04.bundle */ = {isa = PBXFileReference; lastKnownFileType = file; path = "double eyelid04.bundle"; sourceTree = "<group>"; };
 		8F694B5E22F34F968B256779 /* wocan001.bundle */ = {isa = PBXFileReference; lastKnownFileType = file; path = wocan001.bundle; sourceTree = "<group>"; };
 		5AE52A93589247F2908CD490 /* wocan002.bundle */ = {isa = PBXFileReference; lastKnownFileType = file; path = wocan002.bundle; sourceTree = "<group>"; };
 		402EFFD173064D939E048904 /* wocan003.bundle */ = {isa = PBXFileReference; lastKnownFileType = file; path = wocan003.bundle; sourceTree = "<group>"; };
@@ -277,6 +285,17 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		F09200000000000000000030 /* DoubleEyelid */ = {
+			isa = PBXGroup;
+			children = (
+				F09200000000000000000021 /* double eyelid01.bundle */,
+				F09200000000000000000022 /* double eyelid02.bundle */,
+				F09200000000000000000023 /* double eyelid03.bundle */,
+				F09200000000000000000024 /* double eyelid04.bundle */,
+			);
+			path = DoubleEyelid;
+			sourceTree = "<group>";
+		};
 		2F16AB6DE26E0E8F579FC306 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
@@ -462,6 +481,7 @@
 				E3DF30292A692D1900AF24A3 /* Eyeliner */,
 				E3DF30312A692D1900AF24A3 /* Eyelash */,
 				BB15063FF0D446D298D707C0 /* Wocan */,
+				F09200000000000000000030 /* DoubleEyelid */,
 			);
 			path = CustomizedMakeup;
 			sourceTree = "<group>";
@@ -678,6 +698,10 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F09200000000000000000011 /* double eyelid01.bundle in Resources */,
+				F09200000000000000000012 /* double eyelid02.bundle in Resources */,
+				F09200000000000000000013 /* double eyelid03.bundle in Resources */,
+				F09200000000000000000014 /* double eyelid04.bundle in Resources */,
 				E3DF308D2A692D1A00AF24A3 /* mu_style_eyelash_04.bundle in Resources */,
 				E3DF304F2A692D1900AF24A3 /* wumei.json in Resources */,
 				E3DF305A2A692D1A00AF24A3 /* ziyun.json in Resources */,

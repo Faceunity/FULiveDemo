@@ -26,19 +26,32 @@
     self = [super init];
     if (self) {
         self.performanceLevel = [FURenderKit devicePerformanceLevel];
-        if ([[NSUserDefaults standardUserDefaults] objectForKey:FUPersistentBeautyFilterKey]) {
-            // 获取本地滤镜数据
-            self.beautyFilters = [self localFilters];
-        } else {
-            // 获取默认滤镜数据
-            self.beautyFilters = [self defaultFilters];
-        }
+        NSArray<FUBeautyFilterModel *> *localFilters = [self localFilters];
+        NSInteger localIndex = [[NSUserDefaults standardUserDefaults] integerForKey:FUPersistentBeautySelectedFilterIndexKey];
+        NSString *selectedName = @"hanxiqingyang";
         if ([[NSUserDefaults standardUserDefaults] objectForKey:FUPersistentBeautySelectedFilterIndexKey]) {
-            // 获取本地保存选中的索引
-            _selectedIndex = [[NSUserDefaults standardUserDefaults] integerForKey:FUPersistentBeautySelectedFilterIndexKey];
-        } else {
-            // 默认选中柔光冷紫（原图后第一项）
-            _selectedIndex = 1;
+            if (localIndex >= 0 && localIndex < localFilters.count) {
+                selectedName = localFilters[localIndex].filterName;
+            }
+        }
+        // 按名称保留强度和选中项，新增或重排滤镜后索引可能变化。
+        NSMutableDictionary<NSString *, FUBeautyFilterModel *> *localFiltersByName = [NSMutableDictionary dictionary];
+        for (FUBeautyFilterModel *filter in localFilters) {
+            localFiltersByName[filter.filterName] = filter;
+        }
+        self.beautyFilters = [self defaultFilters];
+        _selectedIndex = 0;
+        [self.beautyFilters enumerateObjectsUsingBlock:^(FUBeautyFilterModel *filter, NSUInteger index, BOOL *stop) {
+            FUBeautyFilterModel *localFilter = localFiltersByName[filter.filterName];
+            if (localFilter) {
+                filter.filterLevel = localFilter.filterLevel;
+            }
+            if ([filter.filterName isEqualToString:selectedName]) {
+                self->_selectedIndex = index;
+            }
+        }];
+        if (localFilters.count > 0) {
+            [self saveFitersPersistently];
         }
     }
     return self;

@@ -116,12 +116,36 @@
         ],
         "shapes": [
             {
-                "name": "瘦脸",
+                "name": "自然",
                 "type": 0,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
                 "performanceLevel": 1
+            },
+            {
+                "name": "长脸",
+                "type": 34,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "圆脸",
+                "type": 35,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鹅蛋脸",
+                "type": 36,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
             },
             {
                 "name": "v脸",
@@ -158,6 +182,14 @@
             {
                 "name": "小头",
                 "type": 27,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "提拉",
+                "type": 26,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
@@ -228,6 +260,22 @@
                 "performanceLevel": 1
             },
             {
+                "name": "鼻梁",
+                "type": 31,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鼻尖",
+                "type": 32,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
                 "name": "鼻翼",
                 "type": 30,
                 "currentValue": 0.5,
@@ -250,6 +298,22 @@
                 "defaultValue": 0.5,
                 "defaultValueInMiddle": true,
                 "performanceLevel": 2
+            },
+            {
+                "name": "嘴宽",
+                "type": 29,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "嘟嘟唇（3D）",
+                "type": 33,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": 3
             },
             {
                 "name": "眼睛位置",
@@ -472,12 +536,36 @@
         ],
         "shapes": [
             {
-                "name": "瘦脸",
+                "name": "自然",
                 "type": 0,
                 "currentValue": 0.16,
                 "defaultValue": 0.16,
                 "defaultValueInMiddle": false,
                 "performanceLevel": 1
+            },
+            {
+                "name": "长脸",
+                "type": 34,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "圆脸",
+                "type": 35,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鹅蛋脸",
+                "type": 36,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
             },
             {
                 "name": "v脸",
@@ -514,6 +602,14 @@
             {
                 "name": "小头",
                 "type": 27,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "提拉",
+                "type": 26,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
@@ -584,6 +680,22 @@
                 "performanceLevel": 1
             },
             {
+                "name": "鼻梁",
+                "type": 31,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鼻尖",
+                "type": 32,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
                 "name": "鼻翼",
                 "type": 30,
                 "currentValue": 0.5,
@@ -606,6 +718,22 @@
                 "defaultValue": 0.5,
                 "defaultValueInMiddle": true,
                 "performanceLevel": 2
+            },
+            {
+                "name": "嘴宽",
+                "type": 29,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "嘟嘟唇（3D）",
+                "type": 33,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": 3
             },
             {
                 "name": "眼睛位置",
@@ -828,12 +956,36 @@
         ],
         "shapes": [
             {
-                "name": "瘦脸",
+                "name": "自然",
                 "type": 0,
                 "currentValue": 0.18,
                 "defaultValue": 0.18,
                 "defaultValueInMiddle": false,
                 "performanceLevel": 1
+            },
+            {
+                "name": "长脸",
+                "type": 34,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "圆脸",
+                "type": 35,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鹅蛋脸",
+                "type": 36,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
             },
             {
                 "name": "v脸",
@@ -870,6 +1022,14 @@
             {
                 "name": "小头",
                 "type": 27,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "提拉",
+                "type": 26,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
@@ -940,6 +1100,22 @@
                 "performanceLevel": 1
             },
             {
+                "name": "鼻梁",
+                "type": 31,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鼻尖",
+                "type": 32,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
                 "name": "鼻翼",
                 "type": 30,
                 "currentValue": 0.5,
@@ -962,6 +1138,22 @@
                 "defaultValue": 0.5,
                 "defaultValueInMiddle": true,
                 "performanceLevel": 2
+            },
+            {
+                "name": "嘴宽",
+                "type": 29,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "嘟嘟唇（3D）",
+                "type": 33,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": 3
             },
             {
                 "name": "眼睛位置",
@@ -1184,12 +1376,36 @@
         ],
         "shapes": [
             {
-                "name": "瘦脸",
+                "name": "自然",
                 "type": 0,
                 "currentValue": 0.16,
                 "defaultValue": 0.16,
                 "defaultValueInMiddle": false,
                 "performanceLevel": 1
+            },
+            {
+                "name": "长脸",
+                "type": 34,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "圆脸",
+                "type": 35,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鹅蛋脸",
+                "type": 36,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
             },
             {
                 "name": "v脸",
@@ -1226,6 +1442,14 @@
             {
                 "name": "小头",
                 "type": 27,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "提拉",
+                "type": 26,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
@@ -1296,6 +1520,22 @@
                 "performanceLevel": 1
             },
             {
+                "name": "鼻梁",
+                "type": 31,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鼻尖",
+                "type": 32,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
                 "name": "鼻翼",
                 "type": 30,
                 "currentValue": 0.5,
@@ -1318,6 +1558,22 @@
                 "defaultValue": 0.5,
                 "defaultValueInMiddle": true,
                 "performanceLevel": 2
+            },
+            {
+                "name": "嘴宽",
+                "type": 29,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "嘟嘟唇（3D）",
+                "type": 33,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": 3
             },
             {
                 "name": "眼睛位置",
@@ -1540,12 +1796,36 @@
         ],
         "shapes": [
             {
-                "name": "瘦脸",
+                "name": "自然",
                 "type": 0,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
                 "performanceLevel": 1
+            },
+            {
+                "name": "长脸",
+                "type": 34,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "圆脸",
+                "type": 35,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鹅蛋脸",
+                "type": 36,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
             },
             {
                 "name": "v脸",
@@ -1582,6 +1862,14 @@
             {
                 "name": "小头",
                 "type": 27,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "提拉",
+                "type": 26,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
@@ -1652,6 +1940,22 @@
                 "performanceLevel": 1
             },
             {
+                "name": "鼻梁",
+                "type": 31,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鼻尖",
+                "type": 32,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
                 "name": "鼻翼",
                 "type": 30,
                 "currentValue": 0.5,
@@ -1674,6 +1978,22 @@
                 "defaultValue": 0.5,
                 "defaultValueInMiddle": true,
                 "performanceLevel": 2
+            },
+            {
+                "name": "嘴宽",
+                "type": 29,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "嘟嘟唇（3D）",
+                "type": 33,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": 3
             },
             {
                 "name": "眼睛位置",
@@ -1896,12 +2216,36 @@
         ],
         "shapes": [
             {
-                "name": "瘦脸",
+                "name": "自然",
                 "type": 0,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
                 "performanceLevel": 1
+            },
+            {
+                "name": "长脸",
+                "type": 34,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "圆脸",
+                "type": 35,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鹅蛋脸",
+                "type": 36,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
             },
             {
                 "name": "v脸",
@@ -1938,6 +2282,14 @@
             {
                 "name": "小头",
                 "type": 27,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "提拉",
+                "type": 26,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
@@ -2008,6 +2360,22 @@
                 "performanceLevel": 1
             },
             {
+                "name": "鼻梁",
+                "type": 31,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鼻尖",
+                "type": 32,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
                 "name": "鼻翼",
                 "type": 30,
                 "currentValue": 0.5,
@@ -2030,6 +2398,22 @@
                 "defaultValue": 0.75,
                 "defaultValueInMiddle": true,
                 "performanceLevel": 2
+            },
+            {
+                "name": "嘴宽",
+                "type": 29,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "嘟嘟唇（3D）",
+                "type": 33,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": 3
             },
             {
                 "name": "眼睛位置",
@@ -2252,12 +2636,36 @@
         ],
         "shapes": [
             {
-                "name": "瘦脸",
+                "name": "自然",
                 "type": 0,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
                 "performanceLevel": 1
+            },
+            {
+                "name": "长脸",
+                "type": 34,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "圆脸",
+                "type": 35,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鹅蛋脸",
+                "type": 36,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
             },
             {
                 "name": "v脸",
@@ -2294,6 +2702,14 @@
             {
                 "name": "小头",
                 "type": 27,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "提拉",
+                "type": 26,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
@@ -2364,6 +2780,22 @@
                 "performanceLevel": 1
             },
             {
+                "name": "鼻梁",
+                "type": 31,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鼻尖",
+                "type": 32,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
                 "name": "鼻翼",
                 "type": 30,
                 "currentValue": 0.5,
@@ -2386,6 +2818,22 @@
                 "defaultValue": 0.65,
                 "defaultValueInMiddle": true,
                 "performanceLevel": 2
+            },
+            {
+                "name": "嘴宽",
+                "type": 29,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "嘟嘟唇（3D）",
+                "type": 33,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": 3
             },
             {
                 "name": "眼睛位置",
@@ -2608,12 +3056,36 @@
         ],
         "shapes": [
             {
-                "name": "瘦脸",
+                "name": "自然",
                 "type": 0,
                 "currentValue": 0.4,
                 "defaultValue": 0.4,
                 "defaultValueInMiddle": false,
                 "performanceLevel": 1
+            },
+            {
+                "name": "长脸",
+                "type": 34,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "圆脸",
+                "type": 35,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鹅蛋脸",
+                "type": 36,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
             },
             {
                 "name": "v脸",
@@ -2650,6 +3122,14 @@
             {
                 "name": "小头",
                 "type": 27,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "提拉",
+                "type": 26,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
@@ -2720,6 +3200,22 @@
                 "performanceLevel": 1
             },
             {
+                "name": "鼻梁",
+                "type": 31,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鼻尖",
+                "type": 32,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
                 "name": "鼻翼",
                 "type": 30,
                 "currentValue": 0.5,
@@ -2742,6 +3238,22 @@
                 "defaultValue": 0.7,
                 "defaultValueInMiddle": true,
                 "performanceLevel": 2
+            },
+            {
+                "name": "嘴宽",
+                "type": 29,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "嘟嘟唇（3D）",
+                "type": 33,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": 3
             },
             {
                 "name": "眼睛位置",
@@ -2964,12 +3476,36 @@
         ],
         "shapes": [
             {
-                "name": "瘦脸",
+                "name": "自然",
                 "type": 0,
                 "currentValue": 0.3,
                 "defaultValue": 0.3,
                 "defaultValueInMiddle": false,
                 "performanceLevel": 1
+            },
+            {
+                "name": "长脸",
+                "type": 34,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "圆脸",
+                "type": 35,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鹅蛋脸",
+                "type": 36,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
             },
             {
                 "name": "v脸",
@@ -3006,6 +3542,14 @@
             {
                 "name": "小头",
                 "type": 27,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "提拉",
+                "type": 26,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
@@ -3076,6 +3620,22 @@
                 "performanceLevel": 1
             },
             {
+                "name": "鼻梁",
+                "type": 31,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鼻尖",
+                "type": 32,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
                 "name": "鼻翼",
                 "type": 30,
                 "currentValue": 0.5,
@@ -3098,6 +3658,22 @@
                 "defaultValue": 0.65,
                 "defaultValueInMiddle": true,
                 "performanceLevel": 2
+            },
+            {
+                "name": "嘴宽",
+                "type": 29,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "嘟嘟唇（3D）",
+                "type": 33,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": 3
             },
             {
                 "name": "眼睛位置",
@@ -3320,12 +3896,36 @@
         ],
         "shapes": [
             {
-                "name": "瘦脸",
+                "name": "自然",
                 "type": 0,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
                 "performanceLevel": 1
+            },
+            {
+                "name": "长脸",
+                "type": 34,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "圆脸",
+                "type": 35,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鹅蛋脸",
+                "type": 36,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
             },
             {
                 "name": "v脸",
@@ -3362,6 +3962,14 @@
             {
                 "name": "小头",
                 "type": 27,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "提拉",
+                "type": 26,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
@@ -3432,6 +4040,22 @@
                 "performanceLevel": 1
             },
             {
+                "name": "鼻梁",
+                "type": 31,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鼻尖",
+                "type": 32,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
                 "name": "鼻翼",
                 "type": 30,
                 "currentValue": 0.5,
@@ -3454,6 +4078,22 @@
                 "defaultValue": 0.65,
                 "defaultValueInMiddle": true,
                 "performanceLevel": 2
+            },
+            {
+                "name": "嘴宽",
+                "type": 29,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "嘟嘟唇（3D）",
+                "type": 33,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": 3
             },
             {
                 "name": "眼睛位置",
@@ -3676,12 +4316,36 @@
         ],
         "shapes": [
             {
-                "name": "瘦脸",
+                "name": "自然",
                 "type": 0,
                 "currentValue": 0.35,
                 "defaultValue": 0.35,
                 "defaultValueInMiddle": false,
                 "performanceLevel": 1
+            },
+            {
+                "name": "长脸",
+                "type": 34,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "圆脸",
+                "type": 35,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鹅蛋脸",
+                "type": 36,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
             },
             {
                 "name": "v脸",
@@ -3718,6 +4382,14 @@
             {
                 "name": "小头",
                 "type": 27,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "提拉",
+                "type": 26,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
@@ -3788,6 +4460,22 @@
                 "performanceLevel": 1
             },
             {
+                "name": "鼻梁",
+                "type": 31,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鼻尖",
+                "type": 32,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
                 "name": "鼻翼",
                 "type": 30,
                 "currentValue": 0.5,
@@ -3810,6 +4498,22 @@
                 "defaultValue": 0.65,
                 "defaultValueInMiddle": true,
                 "performanceLevel": 2
+            },
+            {
+                "name": "嘴宽",
+                "type": 29,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "嘟嘟唇（3D）",
+                "type": 33,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": 3
             },
             {
                 "name": "眼睛位置",
@@ -4032,12 +4736,36 @@
         ],
         "shapes": [
             {
-                "name": "瘦脸",
+                "name": "自然",
                 "type": 0,
                 "currentValue": 0.3,
                 "defaultValue": 0.3,
                 "defaultValueInMiddle": false,
                 "performanceLevel": 1
+            },
+            {
+                "name": "长脸",
+                "type": 34,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "圆脸",
+                "type": 35,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鹅蛋脸",
+                "type": 36,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
             },
             {
                 "name": "v脸",
@@ -4074,6 +4802,14 @@
             {
                 "name": "小头",
                 "type": 27,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "提拉",
+                "type": 26,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
@@ -4144,6 +4880,22 @@
                 "performanceLevel": 1
             },
             {
+                "name": "鼻梁",
+                "type": 31,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鼻尖",
+                "type": 32,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
                 "name": "鼻翼",
                 "type": 30,
                 "currentValue": 0.5,
@@ -4166,6 +4918,22 @@
                 "defaultValue": 0.5,
                 "defaultValueInMiddle": true,
                 "performanceLevel": 2
+            },
+            {
+                "name": "嘴宽",
+                "type": 29,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "嘟嘟唇（3D）",
+                "type": 33,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": 3
             },
             {
                 "name": "眼睛位置",
@@ -4388,12 +5156,36 @@
         ],
         "shapes": [
             {
-                "name": "瘦脸",
+                "name": "自然",
                 "type": 0,
                 "currentValue": 0.6,
                 "defaultValue": 0.6,
                 "defaultValueInMiddle": false,
                 "performanceLevel": 1
+            },
+            {
+                "name": "长脸",
+                "type": 34,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "圆脸",
+                "type": 35,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鹅蛋脸",
+                "type": 36,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
             },
             {
                 "name": "v脸",
@@ -4430,6 +5222,14 @@
             {
                 "name": "小头",
                 "type": 27,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "提拉",
+                "type": 26,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
@@ -4500,6 +5300,22 @@
                 "performanceLevel": 1
             },
             {
+                "name": "鼻梁",
+                "type": 31,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鼻尖",
+                "type": 32,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
                 "name": "鼻翼",
                 "type": 30,
                 "currentValue": 0.5,
@@ -4522,6 +5338,22 @@
                 "defaultValue": 0.5,
                 "defaultValueInMiddle": true,
                 "performanceLevel": 2
+            },
+            {
+                "name": "嘴宽",
+                "type": 29,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "嘟嘟唇（3D）",
+                "type": 33,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": 3
             },
             {
                 "name": "眼睛位置",
@@ -4744,12 +5576,36 @@
         ],
         "shapes": [
             {
-                "name": "瘦脸",
+                "name": "自然",
                 "type": 0,
                 "currentValue": 0.4,
                 "defaultValue": 0.4,
                 "defaultValueInMiddle": false,
                 "performanceLevel": 1
+            },
+            {
+                "name": "长脸",
+                "type": 34,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "圆脸",
+                "type": 35,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鹅蛋脸",
+                "type": 36,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
             },
             {
                 "name": "v脸",
@@ -4786,6 +5642,14 @@
             {
                 "name": "小头",
                 "type": 27,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "提拉",
+                "type": 26,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
@@ -4856,6 +5720,22 @@
                 "performanceLevel": 1
             },
             {
+                "name": "鼻梁",
+                "type": 31,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鼻尖",
+                "type": 32,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
                 "name": "鼻翼",
                 "type": 30,
                 "currentValue": 0.5,
@@ -4878,6 +5758,22 @@
                 "defaultValue": 0.5,
                 "defaultValueInMiddle": true,
                 "performanceLevel": 2
+            },
+            {
+                "name": "嘴宽",
+                "type": 29,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "嘟嘟唇（3D）",
+                "type": 33,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": 3
             },
             {
                 "name": "眼睛位置",
@@ -5100,12 +5996,36 @@
         ],
         "shapes": [
             {
-                "name": "瘦脸",
+                "name": "自然",
                 "type": 0,
                 "currentValue": 0.2,
                 "defaultValue": 0.2,
                 "defaultValueInMiddle": false,
                 "performanceLevel": 1
+            },
+            {
+                "name": "长脸",
+                "type": 34,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "圆脸",
+                "type": 35,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鹅蛋脸",
+                "type": 36,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
             },
             {
                 "name": "v脸",
@@ -5142,6 +6062,14 @@
             {
                 "name": "小头",
                 "type": 27,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": -1
+            },
+            {
+                "name": "提拉",
+                "type": 26,
                 "currentValue": 0.0,
                 "defaultValue": 0.0,
                 "defaultValueInMiddle": false,
@@ -5212,6 +6140,22 @@
                 "performanceLevel": 1
             },
             {
+                "name": "鼻梁",
+                "type": 31,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "鼻尖",
+                "type": 32,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
                 "name": "鼻翼",
                 "type": 30,
                 "currentValue": 0.5,
@@ -5234,6 +6178,22 @@
                 "defaultValue": 0.5,
                 "defaultValueInMiddle": true,
                 "performanceLevel": 2
+            },
+            {
+                "name": "嘴宽",
+                "type": 29,
+                "currentValue": 0.5,
+                "defaultValue": 0.5,
+                "defaultValueInMiddle": true,
+                "performanceLevel": -1
+            },
+            {
+                "name": "嘟嘟唇（3D）",
+                "type": 33,
+                "currentValue": 0.0,
+                "defaultValue": 0.0,
+                "defaultValueInMiddle": false,
+                "performanceLevel": 3
             },
             {
                 "name": "眼睛位置",

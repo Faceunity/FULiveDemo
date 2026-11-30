@@ -12,6 +12,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface FUBeautyShapeView : UIView
 
+@property (nonatomic, copy, nullable) void (^faceThinningNavigationHandler)(BOOL showing);
+
 - (instancetype)initWithFrame:(CGRect)frame viewModel:(FUBeautyShapeViewModel *)viewModel;
 
 @end
@@ -21,6 +23,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong, readonly) UIImageView *imageView;
 
 @property (nonatomic, strong, readonly) UILabel *textLabel;
+@property (nonatomic, strong, readonly) UIButton *disclosureButton;
 /// 是否允许选择
 @property (nonatomic, assign) BOOL disabled;
 

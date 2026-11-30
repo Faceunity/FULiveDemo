@@ -13,6 +13,7 @@
 @interface FUBeautyShapeViewModel ()
 
 @property (nonatomic, copy) NSArray<FUBeautyShapeModel *> *beautyShapes;
+@property (nonatomic, assign) NSInteger selectedFaceThinningIndex;
 
 @end
 
@@ -28,18 +29,35 @@
         if ([[NSUserDefaults standardUserDefaults] objectForKey:FUPersistentBeautyShapeKey]) {
             NSArray<FUBeautyShapeModel *> *localShapes = [self localShapes];
             self.beautyShapes = [self mergedShapesWithLocal:localShapes defaultShapes:defaultShapes];
-            if ([self shapes:self.beautyShapes needMigrationFromLocal:localShapes defaultShapes:defaultShapes]) {
+            BOOL valuesChanged = [self normalizeShapeValues];
+            if (valuesChanged || [self shapes:self.beautyShapes needMigrationFromLocal:localShapes defaultShapes:defaultShapes]) {
                 [self saveShapesPersistently];
             }
         } else {
             self.beautyShapes = defaultShapes;
         }
+        self.selectedFaceThinningIndex = -1;
+        [self.beautyShapes enumerateObjectsUsingBlock:^(FUBeautyShapeModel *shape, NSUInteger index, BOOL *stop) {
+            if (FUBeautyShapeIsFaceThinning(shape.type)) {
+                if (self.selectedFaceThinningIndex < 0 || shape.currentValue != 0) {
+                    self.selectedFaceThinningIndex = index;
+                }
+            }
+        }];
         self.selectedIndex = -1;
     }
     return self;
 }
 
 #pragma mark - Instance methods
+
+- (void)setSelectedIndex:(NSInteger)selectedIndex {
+    _selectedIndex = selectedIndex;
+    if (selectedIndex >= 0 && selectedIndex < self.beautyShapes.count &&
+        FUBeautyShapeIsFaceThinning(self.beautyShapes[selectedIndex].type)) {
+        self.selectedFaceThinningIndex = selectedIndex;
+    }
+}
 
 - (void)saveShapesPersistently {
     if (self.beautyShapes.count == 0) {
@@ -59,6 +77,17 @@
         return;
     }
     FUBeautyShapeModel *model = self.beautyShapes[self.selectedIndex];
+    if (model.performanceLevel > self.performanceLevel) {
+        return;
+    }
+    if (FUBeautyShapeIsFaceThinning(model.type)) {
+        for (FUBeautyShapeModel *shape in self.beautyShapes) {
+            if (shape != model && FUBeautyShapeIsFaceThinning(shape.type)) {
+                shape.currentValue = 0;
+                [self setValue:0 forType:shape.type];
+            }
+        }
+    }
     model.currentValue = value;
     [self setValue:model.currentValue forType:model.type];
 }
@@ -79,6 +108,9 @@
 #pragma mark - Private methods
 
 - (void)setValue:(double)value forType:(FUBeautyShape)type {
+    if (type == FUBeautyShapeLipPout && self.performanceLevel < FUDevicePerformanceLevelVeryHigh) {
+        value = 0;
+    }
     switch (type) {
         case FUBeautyShapeCheekThinning:
             [FURenderKit shareRenderKit].beauty.cheekThinning = value;
@@ -174,6 +206,24 @@
         case FUBeautyShapeCustomWarpNoseAlar:
             [[FURenderKit shareRenderKit].beauty setParam:@(value) forName:@"custom_warp_nose_alar" paramType:FUParamTypeDouble];
             break;
+        case FUBeautyShapeCustomWarpNoseBridge:
+            [[FURenderKit shareRenderKit].beauty setParam:@(value) forName:@"custom_warp_nose_bridge" paramType:FUParamTypeDouble];
+            break;
+        case FUBeautyShapeCustomWarpNoseTip:
+            [[FURenderKit shareRenderKit].beauty setParam:@(value) forName:@"custom_warp_nose_tip" paramType:FUParamTypeDouble];
+            break;
+        case FUBeautyShapeLipPout:
+            [[FURenderKit shareRenderKit].beauty setParam:@(value) forName:@"intensity_lip_pout" paramType:FUParamTypeDouble];
+            break;
+        case FUBeautyShapeCheekLong:
+            [FURenderKit shareRenderKit].beauty.cheekLong = value;
+            break;
+        case FUBeautyShapeCheekCircle:
+            [FURenderKit shareRenderKit].beauty.cheekCircle = value;
+            break;
+        case FUBeautyShapeCheekOval:
+            [[FURenderKit shareRenderKit].beauty setParam:@(value) forName:@"cheek_oval" paramType:FUParamTypeDouble];
+            break;
     }
 }
 
@@ -206,11 +256,30 @@
         return YES;
     }
     for (NSUInteger index = 0; index < defaultShapes.count; index++) {
-        if (shapes[index].type != defaultShapes[index].type) {
+        if (localShapes[index].type != defaultShapes[index].type ||
+            ![localShapes[index].name isEqualToString:defaultShapes[index].name] ||
+            localShapes[index].performanceLevel != defaultShapes[index].performanceLevel) {
             return YES;
         }
     }
     return NO;
+}
+
+- (BOOL)normalizeShapeValues {
+    BOOL hasActiveFace = NO;
+    BOOL changed = NO;
+    for (FUBeautyShapeModel *shape in self.beautyShapes) {
+        BOOL shouldReset = shape.type == FUBeautyShapeLipPout && self.performanceLevel < FUDevicePerformanceLevelVeryHigh;
+        if (FUBeautyShapeIsFaceThinning(shape.type) && shape.currentValue != 0) {
+            shouldReset = hasActiveFace;
+            hasActiveFace = YES;
+        }
+        if (shouldReset && shape.currentValue != 0) {
+            shape.currentValue = 0;
+            changed = YES;
+        }
+    }
+    return changed;
 }
 
 - (NSArray<FUBeautyShapeModel *> *)localShapes {

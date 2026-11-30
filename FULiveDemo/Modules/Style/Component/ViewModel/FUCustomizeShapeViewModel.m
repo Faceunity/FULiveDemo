@@ -11,6 +11,7 @@
 @interface FUCustomizeShapeViewModel ()
 
 @property (nonatomic, assign) FUDevicePerformanceLevel performanceLevel;
+@property (nonatomic, assign) NSInteger selectedFaceThinningIndex;
 
 @end
 
@@ -20,6 +21,7 @@
     self = [super init];
     if (self) {
         self.performanceLevel = [FURenderKit devicePerformanceLevel];
+        self.selectedFaceThinningIndex = -1;
         self.selectedIndex = -1;
     }
     return self;
@@ -27,11 +29,43 @@
 
 #pragma mark - Instance methods
 
+- (void)setShapes:(NSArray<FUStyleShapeModel *> *)shapes {
+    _shapes = [shapes copy];
+    self.selectedFaceThinningIndex = -1;
+    [shapes enumerateObjectsUsingBlock:^(FUStyleShapeModel *shape, NSUInteger index, BOOL *stop) {
+        if (FUStyleShapeIsFaceThinning(shape.type)) {
+            if (self.selectedFaceThinningIndex < 0 || shape.currentValue != 0) {
+                self.selectedFaceThinningIndex = index;
+            }
+        }
+    }];
+    self.selectedIndex = -1;
+}
+
+- (void)setSelectedIndex:(NSInteger)selectedIndex {
+    _selectedIndex = selectedIndex;
+    if (selectedIndex >= 0 && selectedIndex < self.shapes.count &&
+        FUStyleShapeIsFaceThinning(self.shapes[selectedIndex].type)) {
+        self.selectedFaceThinningIndex = selectedIndex;
+    }
+}
+
 - (void)setShapeValue:(double)value {
     if (self.selectedIndex < 0 || self.selectedIndex >= self.shapes.count) {
         return;
     }
     FUStyleShapeModel *model = self.shapes[self.selectedIndex];
+    if (self.isEffectDisabled || model.performanceLevel > self.performanceLevel) {
+        return;
+    }
+    if (FUStyleShapeIsFaceThinning(model.type)) {
+        for (FUStyleShapeModel *shape in self.shapes) {
+            if (shape != model && FUStyleShapeIsFaceThinning(shape.type)) {
+                shape.currentValue = 0;
+                [self setValue:0 forType:shape.type];
+            }
+        }
+    }
     model.currentValue = value;
     [self setValue:model.currentValue forType:model.type];
 }
@@ -60,6 +94,9 @@
 #pragma mark - Private methods
 
 - (void)setValue:(double)value forType:(FUStyleCustomizingShapeType)type {
+    if (type == FUStyleCustomizingShapeTypeLipPout && self.performanceLevel < FUDevicePerformanceLevelVeryHigh) {
+        value = 0;
+    }
     switch (type) {
         case FUStyleCustomizingShapeTypeCheekThinning:
             [FURenderKit shareRenderKit].beauty.cheekThinning = value;
@@ -153,6 +190,24 @@
             break;
         case FUStyleCustomizingShapeTypeCustomWarpNoseAlar:
             [[FURenderKit shareRenderKit].beauty setParam:@(value) forName:@"custom_warp_nose_alar" paramType:FUParamTypeDouble];
+            break;
+        case FUStyleCustomizingShapeTypeCustomWarpNoseBridge:
+            [[FURenderKit shareRenderKit].beauty setParam:@(value) forName:@"custom_warp_nose_bridge" paramType:FUParamTypeDouble];
+            break;
+        case FUStyleCustomizingShapeTypeCustomWarpNoseTip:
+            [[FURenderKit shareRenderKit].beauty setParam:@(value) forName:@"custom_warp_nose_tip" paramType:FUParamTypeDouble];
+            break;
+        case FUStyleCustomizingShapeTypeLipPout:
+            [[FURenderKit shareRenderKit].beauty setParam:@(value) forName:@"intensity_lip_pout" paramType:FUParamTypeDouble];
+            break;
+        case FUStyleCustomizingShapeTypeCheekLong:
+            [FURenderKit shareRenderKit].beauty.cheekLong = value;
+            break;
+        case FUStyleCustomizingShapeTypeCheekCircle:
+            [FURenderKit shareRenderKit].beauty.cheekCircle = value;
+            break;
+        case FUStyleCustomizingShapeTypeCheekOval:
+            [[FURenderKit shareRenderKit].beauty setParam:@(value) forName:@"cheek_oval" paramType:FUParamTypeDouble];
             break;
     }
 }

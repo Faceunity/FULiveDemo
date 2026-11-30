@@ -60,6 +60,7 @@ static NSString * const FUDefaultStyleName = @"气质";
         if (needsRound2Migration && hasLocalStyles) {
             self.styles = [self applyRound2StyleParameterRefreshWithStyles:self.styles defaultStyles:defaultStyles];
         }
+        BOOL needsShapeValueMigration = [self normalizeShapeValues];
         
         NSUInteger persistedSelectedIndex = 0;
         BOOL hasPersistedSelectedIndex = [[NSUserDefaults standardUserDefaults] objectForKey:FUPersistentSelectedStyleIndexKey] != nil;
@@ -76,7 +77,7 @@ static NSString * const FUDefaultStyleName = @"气质";
         
         BOOL isNewUser = !hasLocalStyles && !hasPersistedSelectedIndex;
         BOOL dataAlreadyMigrated = hasLocalStyles && !needsStructureMigration;
-        if (needsStructureMigration || needsRound2Persist) {
+        if (needsStructureMigration || needsRound2Persist || needsShapeValueMigration) {
             [self saveStylesPersistently];
             [self markStyleDataMigrationCompleted];
         } else if (hasPersistedSelectedIndex && selectedIndex != persistedSelectedIndex) {
@@ -234,6 +235,9 @@ static NSString * const FUDefaultStyleName = @"气质";
 }
 
 - (void)setShapeValue:(double)value forType:(FUStyleCustomizingShapeType)type {
+    if (type == FUStyleCustomizingShapeTypeLipPout && self.performanceLevel < FUDevicePerformanceLevelVeryHigh) {
+        value = 0;
+    }
     switch (type) {
         case FUStyleCustomizingShapeTypeCheekThinning:
             [FURenderKit shareRenderKit].beauty.cheekThinning = value;
@@ -328,6 +332,24 @@ static NSString * const FUDefaultStyleName = @"气质";
         case FUStyleCustomizingShapeTypeCustomWarpNoseAlar:
             [[FURenderKit shareRenderKit].beauty setParam:@(value) forName:@"custom_warp_nose_alar" paramType:FUParamTypeDouble];
             break;
+        case FUStyleCustomizingShapeTypeCustomWarpNoseBridge:
+            [[FURenderKit shareRenderKit].beauty setParam:@(value) forName:@"custom_warp_nose_bridge" paramType:FUParamTypeDouble];
+            break;
+        case FUStyleCustomizingShapeTypeCustomWarpNoseTip:
+            [[FURenderKit shareRenderKit].beauty setParam:@(value) forName:@"custom_warp_nose_tip" paramType:FUParamTypeDouble];
+            break;
+        case FUStyleCustomizingShapeTypeLipPout:
+            [[FURenderKit shareRenderKit].beauty setParam:@(value) forName:@"intensity_lip_pout" paramType:FUParamTypeDouble];
+            break;
+        case FUStyleCustomizingShapeTypeCheekLong:
+            [FURenderKit shareRenderKit].beauty.cheekLong = value;
+            break;
+        case FUStyleCustomizingShapeTypeCheekCircle:
+            [FURenderKit shareRenderKit].beauty.cheekCircle = value;
+            break;
+        case FUStyleCustomizingShapeTypeCheekOval:
+            [[FURenderKit shareRenderKit].beauty setParam:@(value) forName:@"cheek_oval" paramType:FUParamTypeDouble];
+            break;
     }
 }
 
@@ -419,6 +441,25 @@ static NSString * const FUDefaultStyleName = @"气质";
 }
 
 #pragma mark - Migration
+
+- (BOOL)normalizeShapeValues {
+    BOOL changed = NO;
+    for (FUStyleModel *style in self.styles) {
+        BOOL hasActiveFace = NO;
+        for (FUStyleShapeModel *shape in style.shapes) {
+            BOOL shouldReset = shape.type == FUStyleCustomizingShapeTypeLipPout && self.performanceLevel < FUDevicePerformanceLevelVeryHigh;
+            if (FUStyleShapeIsFaceThinning(shape.type) && shape.currentValue != 0) {
+                shouldReset = hasActiveFace;
+                hasActiveFace = YES;
+            }
+            if (shouldReset && shape.currentValue != 0) {
+                shape.currentValue = 0;
+                changed = YES;
+            }
+        }
+    }
+    return changed;
+}
 
 - (BOOL)hasCompletedStyleDataMigration {
     return [[[NSUserDefaults standardUserDefaults] stringForKey:FUPersistentStyleDataMigrationVersionKey] isEqualToString:FUStyleDataMigrationVersion_9_0_1];
@@ -609,12 +650,13 @@ static NSString * const FUDefaultStyleName = @"气质";
 }
 
 - (BOOL)style:(FUStyleModel *)localStyle missingShapeTypesFrom:(FUStyleModel *)defaultStyle {
-    NSMutableSet<NSNumber *> *localShapeTypes = [NSMutableSet set];
+    NSMutableDictionary<NSNumber *, FUStyleShapeModel *> *localShapesByType = [NSMutableDictionary dictionary];
     for (FUStyleShapeModel *shape in localStyle.shapes) {
-        [localShapeTypes addObject:@(shape.type)];
+        localShapesByType[@(shape.type)] = shape;
     }
     for (FUStyleShapeModel *shape in defaultStyle.shapes) {
-        if (![localShapeTypes containsObject:@(shape.type)]) {
+        FUStyleShapeModel *localShape = localShapesByType[@(shape.type)];
+        if (!localShape || ![localShape.name isEqualToString:shape.name] || localShape.performanceLevel != shape.performanceLevel) {
             return YES;
         }
     }

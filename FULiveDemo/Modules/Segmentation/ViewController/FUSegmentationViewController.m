@@ -43,9 +43,9 @@ static NSString * const kFUSegmentationCellIdentifier = @"FUSegmentationCell";
         [FURenderKitManager loadHumanAIModel:FUHumanSegmentationModeCPUCommon];
         // 默认选中
         if (self.viewModel.customized) {
-            [self.viewModel selectSegmentationAtIndex:3 completionHandler:nil];
+            [self.viewModel selectSegmentationAtIndex:4 completionHandler:nil];
         } else {
-            [self.viewModel selectSegmentationAtIndex:2 completionHandler:nil];
+            [self.viewModel selectSegmentationAtIndex:3 completionHandler:nil];
         }
         [self refreshSubviews];
     }
@@ -71,6 +71,7 @@ static NSString * const kFUSegmentationCellIdentifier = @"FUSegmentationCell";
         make.leading.trailing.top.equalTo(bottomView);
         make.height.mas_offset(84);
     }];
+
 }
 
 - (void)refreshSubviews {
@@ -93,9 +94,9 @@ static NSString * const kFUSegmentationCellIdentifier = @"FUSegmentationCell";
     }];
     // 默认选中
     if (self.viewModel.customized) {
-        [self.viewModel selectSegmentationAtIndex:3 completionHandler:nil];
+        [self.viewModel selectSegmentationAtIndex:4 completionHandler:nil];
     } else {
-        [self.viewModel selectSegmentationAtIndex:2 completionHandler:nil];
+        [self.viewModel selectSegmentationAtIndex:3 completionHandler:nil];
     }
     [self refreshSubviews];
 }
@@ -109,9 +110,9 @@ static NSString * const kFUSegmentationCellIdentifier = @"FUSegmentationCell";
     }];
     // 默认选中
     if (self.viewModel.customized) {
-        [self.viewModel selectSegmentationAtIndex:3 completionHandler:nil];
+        [self.viewModel selectSegmentationAtIndex:4 completionHandler:nil];
     } else {
-        [self.viewModel selectSegmentationAtIndex:2 completionHandler:nil];
+        [self.viewModel selectSegmentationAtIndex:3 completionHandler:nil];
     }
     [self refreshSubviews];
 }
@@ -139,7 +140,7 @@ static NSString * const kFUSegmentationCellIdentifier = @"FUSegmentationCell";
         if ([self.viewModel saveCustomImage:image]) {
             [self.viewModel reloadSegmentationData];
             if (self.viewModel.customized) {
-                [self.viewModel selectSegmentationAtIndex:2 completionHandler:nil];
+                [self.viewModel selectSegmentationAtIndex:3 completionHandler:nil];
             }
             [self refreshSubviews];
         }
@@ -149,7 +150,7 @@ static NSString * const kFUSegmentationCellIdentifier = @"FUSegmentationCell";
             if ([self.viewModel saveCustomVideo:videoURL]) {
                 [self.viewModel reloadSegmentationData];
                 if (self.viewModel.customized) {
-                    [self.viewModel selectSegmentationAtIndex:2 completionHandler:nil];
+                    [self.viewModel selectSegmentationAtIndex:3 completionHandler:nil];
                 }
                 [self refreshSubviews];
             }
@@ -167,6 +168,7 @@ static NSString * const kFUSegmentationCellIdentifier = @"FUSegmentationCell";
     FUItemCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:kFUSegmentationCellIdentifier forIndexPath:indexPath];
     cell.imageView.contentMode = UIViewContentModeScaleAspectFill;
     FUSegmentationModel *model = self.viewModel.segmentationItems[indexPath.item];
+    cell.accessibilityLabel = model.name.length > 0 ? FULocalizedString(model.name) : nil;
     if (model.isCustom && model.image) {
         // 自定义
         cell.imageView.image = model.image;
@@ -198,6 +200,7 @@ static NSString * const kFUSegmentationCellIdentifier = @"FUSegmentationCell";
         dispatch_async(dispatch_get_main_queue(), ^{
             [cell.indicatorView stopAnimating];
             collectionView.userInteractionEnabled = YES;
+            [self refreshSubviews];
         });
     }];
     // 道具提示处理

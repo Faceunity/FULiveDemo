@@ -57,7 +57,7 @@ static NSString * const kFUBeautyFilterCellIdentifier = @"FUBeautyFilterCell";
     [self.filterCollectionView addConstraint:height];
     // 默认选中
     [self.filterCollectionView selectItemAtIndexPath:[NSIndexPath indexPathForItem:self.viewModel.selectedIndex inSection:0] animated:YES scrollPosition:UICollectionViewScrollPositionCenteredHorizontally];
-    self.filterSlider.hidden = self.viewModel.selectedIndex < 1;
+    self.filterSlider.hidden = [self.viewModel.beautyFilters[self.viewModel.selectedIndex].filterName isEqualToString:@"origin"];
     if (!self.filterSlider.hidden) {
         self.filterSlider.value = self.viewModel.beautyFilters[self.viewModel.selectedIndex].filterLevel;
     }
@@ -89,7 +89,7 @@ static NSString * const kFUBeautyFilterCellIdentifier = @"FUBeautyFilterCell";
     if (self.viewModel.selectedIndex == indexPath.item) {
         return;
     }
-    self.filterSlider.hidden = indexPath.item < 1;
+    self.filterSlider.hidden = [self.viewModel.beautyFilters[indexPath.item].filterName isEqualToString:@"origin"];
     if (!self.filterSlider.hidden) {
         self.filterSlider.value = self.viewModel.beautyFilters[indexPath.item].filterLevel;
     }

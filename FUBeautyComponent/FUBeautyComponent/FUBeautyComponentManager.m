@@ -23,6 +23,7 @@ static dispatch_once_t onceToken;
 @property (nonatomic, weak) UIView *targetView;
 
 @property (nonatomic, strong) FUSegmentBar *categoryView;
+@property (nonatomic, strong) FUSegmentBar *faceThinningCategoryView;
 @property (nonatomic, strong) UIButton *compareButton;
 
 @property (nonatomic, strong) FUBeautySkinView *beautySkinView;
@@ -74,6 +75,7 @@ static dispatch_once_t onceToken;
     [self.targetView addSubview:self.beautyShapeView];
     [self.targetView addSubview:self.beautyFilterView];
     [self.targetView addSubview:self.categoryView];
+    [self.targetView addSubview:self.faceThinningCategoryView];
 }
 
 - (void)removeComponentView {
@@ -92,6 +94,7 @@ static dispatch_once_t onceToken;
     if (self.categoryView.superview) {
         [self.categoryView removeFromSuperview];
     }
+    [self.faceThinningCategoryView removeFromSuperview];
 }
 
 - (void)loadBeautyForFilePath:(NSString *)filePath {
@@ -259,6 +262,17 @@ static dispatch_once_t onceToken;
 
 #pragma mark - Getters
 
+- (FUSegmentBar *)faceThinningCategoryView {
+    if (!_faceThinningCategoryView) {
+        FUSegmentBarConfigurations *configuration = [[FUSegmentBarConfigurations alloc] init];
+        configuration.titleFont = [UIFont systemFontOfSize:15];
+        _faceThinningCategoryView = [[FUSegmentBar alloc] initWithFrame:self.categoryView.frame titles:@[FUBeautyStringWithKey(@"瘦脸")] configuration:configuration];
+        _faceThinningCategoryView.userInteractionEnabled = NO;
+        _faceThinningCategoryView.hidden = YES;
+    }
+    return _faceThinningCategoryView;
+}
+
 - (FUSegmentBar *)categoryView {
     if (!_categoryView) {
         NSArray<NSString *> *categories = @[FUBeautyStringWithKey(@"skin"), FUBeautyStringWithKey(@"shape"), FUBeautyStringWithKey(@"filter")];
@@ -294,6 +308,11 @@ static dispatch_once_t onceToken;
     if (!_beautyShapeView) {
         _beautyShapeView = [[FUBeautyShapeView alloc] initWithFrame:CGRectMake(0, CGRectGetMinY(self.categoryView.frame), CGRectGetWidth(self.targetView.bounds), FUBeautyFunctionViewOverallHeight) viewModel:self.beautyShapeViewModel];
         _beautyShapeView.hidden = YES;
+        __weak typeof(self) weakSelf = self;
+        _beautyShapeView.faceThinningNavigationHandler = ^(BOOL showing) {
+            weakSelf.categoryView.hidden = showing;
+            weakSelf.faceThinningCategoryView.hidden = !showing;
+        };
     }
     return _beautyShapeView;
 }

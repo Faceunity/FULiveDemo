@@ -17,6 +17,8 @@
 @property (nonatomic, copy) NSArray<FUCustomizedMakeupModel *> *customizedMakeups;
 /// 当前绑定的卧蚕子妆（FUMakeup 暂无 subWocan 属性，需自行 bind/unbind）
 @property (nonatomic, strong) FUItem *currentWocanItem;
+@property (nonatomic, strong) FUItem *currentDoubleEyelidItem;
+@property (nonatomic, weak) FUMakeup *currentCustomMakeup;
 
 @end
 
@@ -43,6 +45,19 @@
             }
         }
     }
+}
+
+- (void)clearCustomMakeupItems {
+    FUMakeup *makeup = self.currentCustomMakeup;
+    if (makeup && makeup == [FURenderKit shareRenderKit].makeup) {
+        [self bindCustomItem:nil forType:FUSubMakeupTypeWocan];
+        [self bindCustomItem:nil forType:FUSubMakeupTypeDoubleEyelid];
+        [makeup setParam:@0.0 forName:@"makeup_intensity_wocan" paramType:FUParamTypeDouble];
+        [makeup setParam:@0.0 forName:@"makeup_intensity_double_eyelid" paramType:FUParamTypeDouble];
+    }
+    self.currentWocanItem = nil;
+    self.currentDoubleEyelidItem = nil;
+    self.currentCustomMakeup = nil;
 }
 
 - (NSUInteger)subMakeupIndexWithType:(FUSubMakeupType)type {
@@ -99,8 +114,8 @@
 /// 更新子妆bundle
 - (void)updateSubMakeupBundle:(FUSubMakeupModel *)model {
     if (!model.bundleName) {
-        if (model.type == FUSubMakeupTypeWocan) {
-            [self bindWocanItem:nil];
+        if (model.type == FUSubMakeupTypeWocan || model.type == FUSubMakeupTypeDoubleEyelid) {
+            [self bindCustomItem:nil forType:model.type];
         }
         return;
     }
@@ -159,24 +174,28 @@
         }
             break;
         case FUSubMakeupTypeWocan:{
-            [self bindWocanItem:item];
+            [self bindCustomItem:item forType:model.type];
+        }
+            break;
+        case FUSubMakeupTypeDoubleEyelid:{
+            [self bindCustomItem:item forType:model.type];
         }
             break;
     }
 }
 
-/// 绑定/解绑卧蚕子妆到 face_makeup
-/// @note FUMakeup 尚未提供 subWocan，这里对齐官方 setSubXxx -> replaceOldItem/bindToMakeUp 流程：
-/// 1) 先把新 item.renderable = YES
-/// 2) 在 GL 队列里 unbind 旧 item / bind 新 item
-/// 3) 维护 binded 标记，避免重复 bind
-- (void)bindWocanItem:(FUItem *)item {
+/// FUMakeup 未暴露卧蚕和双眼皮属性，沿用子道具的 GL 队列绑定流程。
+- (void)bindCustomItem:(FUItem *)item forType:(FUSubMakeupType)type {
     FUMakeup *makeup = [FURenderKit shareRenderKit].makeup;
-    if (!makeup) {
+    if (self.currentCustomMakeup != makeup) {
         self.currentWocanItem = nil;
+        self.currentDoubleEyelidItem = nil;
+        self.currentCustomMakeup = makeup;
+    }
+    if (!makeup) {
         return;
     }
-    FUItem *oldItem = self.currentWocanItem;
+    FUItem *oldItem = type == FUSubMakeupTypeDoubleEyelid ? self.currentDoubleEyelidItem : self.currentWocanItem;
     if (oldItem == item) {
         BOOL alreadyBound = oldItem && [[oldItem valueForKey:@"binded"] boolValue] && [[oldItem valueForKey:@"renderable"] boolValue];
         if (alreadyBound || !item) {
@@ -211,12 +230,16 @@
                 if (ret > 0) {
                     [item setValue:@YES forKey:@"binded"];
                 } else {
-                    NSLog(@"[FUMakeup] bind wocan failed, makeupID=%d itemID=%d ret=%d", makeupID, newID, ret);
+                    NSLog(@"[FUMakeup] bind custom makeup failed, type=%lu makeupID=%d itemID=%d ret=%d", (unsigned long)type, makeupID, newID, ret);
                 }
             }
         }
     }];
-    self.currentWocanItem = item;
+    if (type == FUSubMakeupTypeDoubleEyelid) {
+        self.currentDoubleEyelidItem = item;
+    } else {
+        self.currentWocanItem = item;
+    }
 }
 
 /// 更新子妆颜色
@@ -273,6 +296,7 @@
             [FURenderKit shareRenderKit].makeup.pupilColor = color;
         }
             break;
+        case FUSubMakeupTypeDoubleEyelid:
         case FUSubMakeupTypeWocan:
             break;
     }
@@ -333,6 +357,10 @@
             break;
         case FUSubMakeupTypeWocan:{
             [[FURenderKit shareRenderKit].makeup setParam:@(model.value) forName:@"makeup_intensity_wocan" paramType:FUParamTypeDouble];
+        }
+            break;
+        case FUSubMakeupTypeDoubleEyelid:{
+            [[FURenderKit shareRenderKit].makeup setParam:@(model.value) forName:@"makeup_intensity_double_eyelid" paramType:FUParamTypeDouble];
         }
             break;
     }

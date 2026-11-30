@@ -6,6 +6,9 @@
 //
 
 #import "FUCustomizeShapeView.h"
+#import "FUStyleModel.h"
+
+#import <FUBeautyComponent/FUBeautyComponent.h>
 
 static NSString * const kFUCustomizeShapeCellIdentifier = @"FUCustomizeShapeCell";
 
@@ -20,6 +23,12 @@ static NSString * const kFUCustomizeShapeCellIdentifier = @"FUCustomizeShapeCell
 @property (nonatomic, strong) UISwitch *effectSwitch;
 
 @property (nonatomic, strong) UILabel *effectTipLabel;
+@property (nonatomic, strong) UIView *verticalLine;
+@property (nonatomic, strong) NSLayoutConstraint *collectionLeadingConstraint;
+@property (nonatomic, strong) NSLayoutConstraint *faceThinningLeadingConstraint;
+@property (nonatomic, assign) BOOL showingFaceThinning;
+@property (nonatomic, copy) NSArray<NSNumber *> *displayedShapeIndices;
+@property (nonatomic, assign, readonly) NSUInteger selectedCollectionIndex;
 
 @property (nonatomic, strong) FUCustomizeShapeViewModel *viewModel;
 
@@ -37,6 +46,7 @@ static NSString * const kFUCustomizeShapeCellIdentifier = @"FUCustomizeShapeCell
     self = [super initWithFrame:frame];
     if (self) {
         self.viewModel = viewModel;
+        self.displayedShapeIndices = [self shapeIndicesForCurrentPage];
         [self configureUI];
         [self refreshSubviews];
     }
@@ -75,6 +85,7 @@ static NSString * const kFUCustomizeShapeCellIdentifier = @"FUCustomizeShapeCell
     
     // 分割线
     UIView *verticalLine = [[UIView alloc] init];
+    self.verticalLine = verticalLine;
     verticalLine.backgroundColor = [UIColor colorWithWhite:1 alpha:0.2];
     verticalLine.translatesAutoresizingMaskIntoConstraints = NO;
     [self addSubview:verticalLine];
@@ -87,6 +98,8 @@ static NSString * const kFUCustomizeShapeCellIdentifier = @"FUCustomizeShapeCell
     
     [self addSubview:self.shapeCollectionView];
     NSLayoutConstraint *collectionLeadingConstraint = [NSLayoutConstraint constraintWithItem:self.shapeCollectionView attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:verticalLine attribute:NSLayoutAttributeTrailing multiplier:1 constant:0];
+    self.collectionLeadingConstraint = collectionLeadingConstraint;
+    self.faceThinningLeadingConstraint = [self.shapeCollectionView.leadingAnchor constraintEqualToAnchor:self.leadingAnchor constant:50];
     NSLayoutConstraint *collectionTrailingConstraint = [NSLayoutConstraint constraintWithItem:self.shapeCollectionView attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:self attribute:NSLayoutAttributeTrailing multiplier:1 constant:0];
     NSLayoutConstraint *collectionTopConstraint = [NSLayoutConstraint constraintWithItem:self.shapeCollectionView attribute:NSLayoutAttributeTop relatedBy:NSLayoutRelationEqual toItem:self attribute:NSLayoutAttributeTop multiplier:1 constant:53];
     NSLayoutConstraint *collectionHeightConstraint = [NSLayoutConstraint constraintWithItem:self.shapeCollectionView attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:78];
@@ -95,22 +108,88 @@ static NSString * const kFUCustomizeShapeCellIdentifier = @"FUCustomizeShapeCell
 }
 
 - (void)refreshSubviews {
-    dispatch_async(dispatch_get_main_queue(), ^{
-        self.slider.hidden = self.viewModel.selectedIndex < 0 || self.viewModel.isEffectDisabled;
-        if (self.viewModel.selectedIndex >= 0) {
-            self.slider.bidirection = [self.viewModel isDefaultValueInMiddleAtIndex:self.viewModel.selectedIndex];
-            self.slider.value = [self.viewModel currentValueAtIndex:self.viewModel.selectedIndex];
+    if (![NSThread isMainThread]) {
+        dispatch_async(dispatch_get_main_queue(), ^{ [self refreshSubviews]; });
+        return;
+    }
+    if (self.showingFaceThinning && self.viewModel.selectedIndex < 0) {
+        self.showingFaceThinning = NO;
+        return;
+    }
+    self.slider.hidden = self.viewModel.selectedIndex < 0 || self.viewModel.selectedIndex >= self.viewModel.shapes.count || self.viewModel.isEffectDisabled;
+    if (!self.slider.hidden) {
+        self.slider.hidden = [self.viewModel devicePerformanceLevelAtIndex:self.viewModel.selectedIndex] > self.viewModel.performanceLevel;
+        self.slider.bidirection = [self.viewModel isDefaultValueInMiddleAtIndex:self.viewModel.selectedIndex];
+        self.slider.value = [self.viewModel currentValueAtIndex:self.viewModel.selectedIndex];
+    }
+    self.effectSwitch.on = !self.viewModel.isEffectDisabled;
+    self.effectTipLabel.text = self.viewModel.isEffectDisabled ? FULocalizedString(@"关闭") : FULocalizedString(@"开启");
+    self.displayedShapeIndices = [self shapeIndicesForCurrentPage];
+    [self.shapeCollectionView reloadData];
+    [self restoreCollectionSelection];
+}
+
+- (NSArray<NSNumber *> *)shapeIndicesForCurrentPage {
+    NSMutableArray<NSNumber *> *indices = [NSMutableArray array];
+    [self.viewModel.shapes enumerateObjectsUsingBlock:^(FUStyleShapeModel *shape, NSUInteger index, BOOL *stop) {
+        if (self.showingFaceThinning ? FUStyleShapeIsFaceThinning(shape.type) :
+            (!FUStyleShapeIsFaceThinning(shape.type) || shape.type == FUStyleCustomizingShapeTypeCheekThinning)) {
+            [indices addObject:@(index)];
         }
-        self.effectSwitch.on = !self.viewModel.isEffectDisabled;
-        self.effectTipLabel.text = self.viewModel.isEffectDisabled ? FULocalizedString(@"关闭") : FULocalizedString(@"开启");
-        [self.shapeCollectionView reloadData];
-        if (self.viewModel.selectedIndex >= 0) {
-            [self.shapeCollectionView selectItemAtIndexPath:[NSIndexPath indexPathForItem:self.viewModel.selectedIndex inSection:0] animated:NO scrollPosition:UICollectionViewScrollPositionNone];
-        }
-    });
+    }];
+    return indices;
+}
+
+- (NSUInteger)selectedCollectionIndex {
+    NSInteger selectedIndex = self.viewModel.selectedIndex;
+    if (selectedIndex < 0 || selectedIndex >= self.viewModel.shapes.count) {
+        return NSNotFound;
+    }
+    if (!self.showingFaceThinning && FUStyleShapeIsFaceThinning(self.viewModel.shapes[selectedIndex].type)) {
+        selectedIndex = [self.viewModel.shapes indexOfObjectPassingTest:^BOOL(FUStyleShapeModel *shape, NSUInteger index, BOOL *stop) {
+            return shape.type == FUStyleCustomizingShapeTypeCheekThinning;
+        }];
+    }
+    return [self.displayedShapeIndices indexOfObject:@(selectedIndex)];
+}
+
+- (void)restoreCollectionSelection {
+    NSUInteger index = self.selectedCollectionIndex;
+    if (index != NSNotFound) {
+        [self.shapeCollectionView selectItemAtIndexPath:[NSIndexPath indexPathForItem:index inSection:0] animated:NO scrollPosition:UICollectionViewScrollPositionNone];
+    }
+}
+
+- (void)setShowingFaceThinning:(BOOL)showingFaceThinning {
+    if (_showingFaceThinning == showingFaceThinning) {
+        return;
+    }
+    _showingFaceThinning = showingFaceThinning;
+    if (showingFaceThinning || self.viewModel.selectedIndex >= 0) {
+        self.viewModel.selectedIndex = self.viewModel.selectedFaceThinningIndex;
+    }
+    // Reload the new data source before constraint activation can trigger layout.
+    [self refreshSubviews];
+    self.effectSwitch.hidden = showingFaceThinning;
+    self.effectTipLabel.hidden = showingFaceThinning;
+    self.verticalLine.hidden = showingFaceThinning;
+    self.collectionLeadingConstraint.active = NO;
+    self.faceThinningLeadingConstraint.active = showingFaceThinning;
+    self.collectionLeadingConstraint.active = !showingFaceThinning;
+    [self.shapeCollectionView layoutIfNeeded];
+    [self.shapeCollectionView setContentOffset:CGPointZero animated:NO];
+    if (self.faceThinningNavigationHandler) {
+        self.faceThinningNavigationHandler(showingFaceThinning);
+    }
 }
 
 #pragma mark - Event response
+
+- (void)showFaceThinning {
+    if (!self.viewModel.isEffectDisabled) {
+        self.showingFaceThinning = YES;
+    }
+}
 
 
 - (void)sliderValueChanged {
@@ -122,6 +201,10 @@ static NSString * const kFUCustomizeShapeCellIdentifier = @"FUCustomizeShapeCell
 }
 
 - (void)backAction {
+    if (self.showingFaceThinning) {
+        self.showingFaceThinning = NO;
+        return;
+    }
     if (self.backHandler) {
         self.backHandler();
     }
@@ -141,25 +224,43 @@ static NSString * const kFUCustomizeShapeCellIdentifier = @"FUCustomizeShapeCell
 #pragma mark - Collection view data source
 
 - (NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section {
-    return self.viewModel.shapes.count;
+    return self.displayedShapeIndices.count;
 }
 
 - (__kindof UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath {
     FUCustomizeShapeCell *cell = [collectionView dequeueReusableCellWithReuseIdentifier:kFUCustomizeShapeCellIdentifier forIndexPath:indexPath];
-    cell.textLabel.text = FULocalizedString([self.viewModel nameAtIndex:indexPath.item]);
-    cell.imageName = [self.viewModel nameAtIndex:indexPath.item];
-    cell.defaultValue = [self.viewModel defaultValueAtIndex:indexPath.item];
-    cell.currentValue = [self.viewModel currentValueAtIndex:indexPath.item];
-    cell.defaultInMiddle = [self.viewModel isDefaultValueInMiddleAtIndex:indexPath.item];
+    NSBundle *beautyBundle = [NSBundle bundleForClass:[FUBeautyComponentManager class]];
+    NSInteger shapeIndex = self.displayedShapeIndices[indexPath.item].integerValue;
+    FUStyleShapeModel *shape = self.viewModel.shapes[shapeIndex];
+    BOOL isCategory = !self.showingFaceThinning && shape.type == FUStyleCustomizingShapeTypeCheekThinning;
+    NSString *name = isCategory ? @"瘦脸" : shape.name;
+    NSString *title = [beautyBundle localizedStringForKey:name value:nil table:@"FUBeautyComponent"];
+    cell.textLabel.text = title;
+    cell.textLabel.hidden = isCategory;
+    cell.disclosureButton.hidden = !isCategory;
+    [cell.disclosureButton setTitle:title forState:UIControlStateNormal];
+    [cell.disclosureButton addTarget:self action:@selector(showFaceThinning) forControlEvents:UIControlEventTouchUpInside];
+    cell.imageName = name;
+    cell.defaultValue = shape.defaultValue;
+    cell.currentValue = shape.currentValue;
+    cell.defaultInMiddle = shape.defaultValueInMiddle;
+    if (isCategory) {
+        cell.currentValue = 0;
+        for (FUStyleShapeModel *face in self.viewModel.shapes) {
+            if (FUStyleShapeIsFaceThinning(face.type)) {
+                cell.currentValue += face.currentValue;
+            }
+        }
+    }
     if (self.viewModel.isEffectDisabled) {
         // 直接禁用
         cell.disabled = YES;
     } else {
         // 判断特效设备性能等级要求是否高于当前设备性能等级
         FUDevicePerformanceLevel level = [FURenderKit devicePerformanceLevel];
-        cell.disabled = [self.viewModel devicePerformanceLevelAtIndex:indexPath.item] > level;
+        cell.disabled = !isCategory && shape.performanceLevel > level;
     }
-    cell.selected = indexPath.item == self.viewModel.selectedIndex;
+    cell.selected = indexPath.item == self.selectedCollectionIndex;
 
     return cell;
 }
@@ -171,34 +272,34 @@ static NSString * const kFUCustomizeShapeCellIdentifier = @"FUCustomizeShapeCell
     if (self.viewModel.isEffectDisabled) {
         should = NO;
     } else {
-        FUCustomizeShapeCell *cell = (FUCustomizeShapeCell *)[collectionView cellForItemAtIndexPath:indexPath];
-        if (cell.disabled) {
-            if ([self.viewModel devicePerformanceLevelAtIndex:indexPath.item] == FUDevicePerformanceLevelHigh) {
-                [FUTipHUD showTips:[NSString stringWithFormat:FULocalizedString(@"该功能只支持在高端机上使用"), FULocalizedString([self.viewModel nameAtIndex:indexPath.item])] dismissWithDelay:1];
-            }
+        FUStyleShapeModel *shape = self.viewModel.shapes[self.displayedShapeIndices[indexPath.item].integerValue];
+        if (!self.showingFaceThinning && shape.type == FUStyleCustomizingShapeTypeCheekThinning) {
+            shape = self.viewModel.shapes[self.viewModel.selectedFaceThinningIndex];
+        }
+        if (shape.performanceLevel > self.viewModel.performanceLevel) {
+            NSBundle *beautyBundle = [NSBundle bundleForClass:[FUBeautyComponentManager class]];
+            NSString *name = [beautyBundle localizedStringForKey:shape.name value:nil table:@"FUBeautyComponent"];
+            NSString *tipKey = shape.performanceLevel == FUDevicePerformanceLevelVeryHigh ? @"功能仅支持iPhoneXR及以上机型使用" : @"该功能只支持在高端机上使用";
+            [FUTipHUD showTips:[NSString stringWithFormat:FULocalizedString(tipKey), name] dismissWithDelay:1];
             should = NO;
         }
     }
     if (!should) {
         // 刷新视图
         [self.shapeCollectionView reloadData];
-        if (self.viewModel.selectedIndex >= 0) {
-            [self.shapeCollectionView selectItemAtIndexPath:[NSIndexPath indexPathForItem:self.viewModel.selectedIndex inSection:0] animated:NO scrollPosition:UICollectionViewScrollPositionNone];
-        }
+        [self restoreCollectionSelection];
     }
     return should;
 }
 
 - (void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath {
-    if (indexPath.item == self.viewModel.selectedIndex) {
-        return;
+    NSInteger shapeIndex = self.displayedShapeIndices[indexPath.item].integerValue;
+    FUStyleShapeModel *shape = self.viewModel.shapes[shapeIndex];
+    if (!self.showingFaceThinning && shape.type == FUStyleCustomizingShapeTypeCheekThinning) {
+        shapeIndex = self.viewModel.selectedFaceThinningIndex;
     }
-    self.viewModel.selectedIndex = indexPath.item;
-    if (self.slider.hidden) {
-        self.slider.hidden = NO;
-    }
-    self.slider.bidirection = [self.viewModel isDefaultValueInMiddleAtIndex:indexPath.item];
-    self.slider.value = [self.viewModel currentValueAtIndex:indexPath.item];
+    self.viewModel.selectedIndex = shapeIndex;
+    [self refreshSubviews];
 }
 
 #pragma mark - Getters
@@ -230,6 +331,8 @@ static NSString * const kFUCustomizeShapeCellIdentifier = @"FUCustomizeShapeCell
         _backButton.layer.cornerRadius = 4.f;
         [_backButton setBackgroundImage:[UIImage imageWithColor:[UIColor colorWithWhite:1 alpha:0.16]] forState:UIControlStateNormal];
         [_backButton setImage:[UIImage imageNamed:@"style_customizing_back"] forState:UIControlStateNormal];
+        NSBundle *beautyBundle = [NSBundle bundleForClass:[FUBeautyComponentManager class]];
+        _backButton.accessibilityLabel = [beautyBundle localizedStringForKey:@"返回" value:nil table:@"FUBeautyComponent"];
         [_backButton addTarget:self action:@selector(backAction) forControlEvents:UIControlEventTouchUpInside];
         _backButton.translatesAutoresizingMaskIntoConstraints = NO;
     }
@@ -279,6 +382,7 @@ static NSString * const kFUCustomizeShapeCellIdentifier = @"FUCustomizeShapeCell
 @property (nonatomic, strong) UIImageView *imageView;
 
 @property (nonatomic, strong) UILabel *textLabel;
+@property (nonatomic, strong) UIButton *disclosureButton;
 
 @end
 
@@ -300,8 +404,14 @@ static NSString * const kFUCustomizeShapeCellIdentifier = @"FUCustomizeShapeCell
         NSLayoutConstraint *textLeading = [NSLayoutConstraint constraintWithItem:self.textLabel attribute:NSLayoutAttributeLeading relatedBy:NSLayoutRelationEqual toItem:self.contentView attribute:NSLayoutAttributeLeading multiplier:1 constant:0];
         NSLayoutConstraint *textTrailing = [NSLayoutConstraint constraintWithItem:self.textLabel attribute:NSLayoutAttributeTrailing relatedBy:NSLayoutRelationEqual toItem:self.contentView attribute:NSLayoutAttributeTrailing multiplier:1 constant:0];
         [self.contentView addConstraints:@[textTop, textLeading, textTrailing]];
-        NSLayoutConstraint *textHeight = [NSLayoutConstraint constraintWithItem:self.textLabel attribute:NSLayoutAttributeHeight relatedBy:NSLayoutRelationEqual toItem:nil attribute:NSLayoutAttributeNotAnAttribute multiplier:1 constant:18];
-        [self.contentView addConstraints:@[textTop, textLeading, textTrailing]];
+        [self.textLabel.heightAnchor constraintEqualToConstant:18].active = YES;
+        [self.contentView addSubview:self.disclosureButton];
+        [NSLayoutConstraint activateConstraints:@[
+            [self.disclosureButton.leadingAnchor constraintEqualToAnchor:self.contentView.leadingAnchor],
+            [self.disclosureButton.trailingAnchor constraintEqualToAnchor:self.contentView.trailingAnchor],
+            [self.disclosureButton.centerYAnchor constraintEqualToAnchor:self.textLabel.centerYAnchor],
+            [self.disclosureButton.heightAnchor constraintEqualToConstant:24]
+        ]];
     }
     return self;
 }
@@ -314,8 +424,9 @@ static NSString * const kFUCustomizeShapeCellIdentifier = @"FUCustomizeShapeCell
 
 - (void)setSelected:(BOOL)selected {
     [super setSelected:selected];
+    NSBundle *beautyBundle = [NSBundle bundleForClass:[FUBeautyComponentManager class]];
     if (self.disabled) {
-        self.imageView.image = [UIImage imageNamed:[NSString stringWithFormat:@"%@-0", self.imageName]];
+        self.imageView.image = [UIImage imageNamed:[NSString stringWithFormat:@"%@-0", self.imageName] inBundle:beautyBundle compatibleWithTraitCollection:nil];
         self.textLabel.textColor = [UIColor whiteColor];
     } else {
         BOOL changed = NO;
@@ -325,13 +436,32 @@ static NSString * const kFUCustomizeShapeCellIdentifier = @"FUCustomizeShapeCell
             changed = self.currentValue > 0.01;
         }
         if (selected) {
-            self.imageView.image = changed ? [UIImage imageNamed:[NSString stringWithFormat:@"%@-3", self.imageName]] : [UIImage imageNamed:[NSString stringWithFormat:@"%@-2", self.imageName]];
+            self.imageView.image = [UIImage imageNamed:[NSString stringWithFormat:@"%@-%d", self.imageName, changed ? 3 : 2] inBundle:beautyBundle compatibleWithTraitCollection:nil];
             self.textLabel.textColor = [UIColor colorWithRed:94/255.f green:199/255.f blue:254/255.f alpha:1];
         } else {
-            self.imageView.image = changed ? [UIImage imageNamed:[NSString stringWithFormat:@"%@-1", self.imageName]] : [UIImage imageNamed:[NSString stringWithFormat:@"%@-0", self.imageName]];
+            self.imageView.image = [UIImage imageNamed:[NSString stringWithFormat:@"%@-%d", self.imageName, changed ? 1 : 0] inBundle:beautyBundle compatibleWithTraitCollection:nil];
             self.textLabel.textColor = [UIColor whiteColor];
         }
     }
+    self.disclosureButton.selected = selected && !self.disabled;
+    self.disclosureButton.enabled = !self.disabled;
+    self.disclosureButton.tintColor = self.textLabel.textColor;
+    self.disclosureButton.alpha = self.textLabel.alpha;
+}
+
+- (UIButton *)disclosureButton {
+    if (!_disclosureButton) {
+        _disclosureButton = [UIButton buttonWithType:UIButtonTypeCustom];
+        _disclosureButton.translatesAutoresizingMaskIntoConstraints = NO;
+        _disclosureButton.hidden = YES;
+        _disclosureButton.titleLabel.font = [UIFont systemFontOfSize:10];
+        [_disclosureButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+        [_disclosureButton setTitleColor:[UIColor colorWithRed:94/255.f green:199/255.f blue:254/255.f alpha:1] forState:UIControlStateSelected];
+        [_disclosureButton setImage:FUCommonUIDisclosureImage() forState:UIControlStateNormal];
+        _disclosureButton.semanticContentAttribute = UISemanticContentAttributeForceRightToLeft;
+        _disclosureButton.imageEdgeInsets = UIEdgeInsetsMake(0, 3, 0, -3);
+    }
+    return _disclosureButton;
 }
 
 - (UIImageView *)imageView {

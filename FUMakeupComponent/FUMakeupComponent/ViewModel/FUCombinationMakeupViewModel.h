@@ -31,6 +31,9 @@ NS_ASSUME_NONNULL_BEGIN
 /// face_makeup.bundle 路径
 @property (nonatomic, copy) NSString *faceMakeupPath;
 
+/// 选择有效组合妆或卸妆前同步调用，取消选中时不调用。
+@property (nonatomic, copy, nullable) void (^willSelectMakeupHandler)(void);
+
 /// 选择组合妆，异步加载
 /// @param index 组合妆索引，0为卸载，-1为未选中状态
 /// @param complection 完成回调

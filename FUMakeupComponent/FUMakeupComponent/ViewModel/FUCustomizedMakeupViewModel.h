@@ -55,6 +55,9 @@ NS_ASSUME_NONNULL_BEGIN
                           selectedSubMakeupValue:(double)value
                               selectedColorIndex:(NSUInteger)colorIndex;
 
+/// 切换组合妆前解绑 SDK 未管理的子妆，并清零其强度。
+- (void)clearCustomMakeupItems;
+
 /// 当前自定义妆容中指定类型子妆的索引
 - (NSUInteger)subMakeupIndexWithType:(FUSubMakeupType)type;
 

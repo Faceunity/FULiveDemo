@@ -24,6 +24,12 @@
         "currentValue": 0
     },
     {
+        "name": "直角肩",
+        "parts": 10,
+        "defaultValue": 0,
+        "currentValue": 0
+    },
+    {
         "name": "美肩",
         "parts": 3,
         "defaultValue": 0.5,
@@ -51,6 +57,12 @@
     {
         "name": "丰胸",
         "parts": 7,
+        "defaultValue": 0,
+        "currentValue": 0
+    },
+    {
+        "name": "瘦手臂",
+        "parts": 9,
         "defaultValue": 0,
         "currentValue": 0
     }

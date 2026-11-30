@@ -53,6 +53,7 @@ static NSString * const kFUCustomSegmentationVideoURL = @"FUCustomSegmentationVi
     } else {
         FUSegmentationModel *model = self.segmentationItems[index];
         dispatch_async(self.segmentationLoadingQueue, ^{
+            [[FURenderKit shareRenderKit].segmentation stopVideoDecode];
             if (model.isCustom) {
                 NSString *path = [[NSBundle mainBundle] pathForResource:@"bg_segment" ofType:@"bundle"];
                 FUAISegment *segmentation = [[FUAISegment alloc] initWithPath:path name:@"segment"];
@@ -90,7 +91,7 @@ static NSString * const kFUCustomSegmentationVideoURL = @"FUCustomSegmentationVi
         model.videoURL = [NSKeyedUnarchiver unarchiveObjectWithData:[[NSUserDefaults standardUserDefaults] objectForKey:kFUCustomSegmentationVideoURL]];
         model.image = [FUUtility previewImageFromVideoURL:model.videoURL preferredTrackTransform:YES];
         if (model.videoURL && model.image) {
-            [self.segmentationItems insertObject:model atIndex:2];
+            [self.segmentationItems insertObject:model atIndex:3];
             self.customized = YES;
         }
     } else if ([[NSFileManager defaultManager] fileExistsAtPath:[FUDocumentPath stringByAppendingPathComponent:kFUCustomSegmentationImage]]) {
@@ -100,7 +101,7 @@ static NSString * const kFUCustomSegmentationVideoURL = @"FUCustomSegmentationVi
         model.isCustom = YES;
         model.image = [UIImage imageWithContentsOfFile:[FUDocumentPath stringByAppendingPathComponent:kFUCustomSegmentationImage]];
         if (model.image) {
-            [self.segmentationItems insertObject:model atIndex:2];
+            [self.segmentationItems insertObject:model atIndex:3];
             self.customized = YES;
         }
     }
@@ -133,39 +134,6 @@ static NSString * const kFUCustomSegmentationVideoURL = @"FUCustomSegmentationVi
     [[NSUserDefaults standardUserDefaults] setObject:data forKey:kFUCustomSegmentationVideoURL];
     [[NSUserDefaults standardUserDefaults] synchronize];
     return YES;
-}
-
-- (void)setSelectedIndex:(NSInteger)selectedIndex {
-    if (selectedIndex < 0 || selectedIndex >= self.segmentationItems.count) {
-        return;
-    }
-    _selectedIndex = selectedIndex;
-    if (selectedIndex == 0) {
-        [[FURenderKit shareRenderKit].segmentation stopVideoDecode];
-        [FURenderKit shareRenderKit].segmentation = nil;
-    } else {
-        FUSegmentationModel *model = self.segmentationItems[selectedIndex];
-        if (model.isCustom) {
-            NSString *path = [[NSBundle mainBundle] pathForResource:@"bg_segment" ofType:@"bundle"];
-            FUAISegment *segmentation = [[FUAISegment alloc] initWithPath:path name:@"segment"];
-            [FURenderKit shareRenderKit].segmentation = segmentation;
-            if (model.type == FUSegmentationTypeImage) {
-                segmentation.backgroundImage = model.image;
-            } else {
-                segmentation.videoPath = model.videoURL;
-            }
-        } else {
-            NSString *path = [[NSBundle mainBundle] pathForResource:model.name ofType:@"bundle"];
-            FUAISegment *segmentation = [[FUAISegment alloc] initWithPath:path name:@"segment"];
-            [FURenderKit shareRenderKit].segmentation = segmentation;
-            if ([model.name isEqualToString:@"human_outline_740"]) {
-                // 特殊分割道具
-                segmentation.lineGap = 2.8;
-                segmentation.lineSize = 2.8;
-                segmentation.lineColor = FUColorMake(255/255.0, 180/255.0, 0.0, 0.0);
-            }
-        }
-    }
 }
 
 #pragma mark - Getters

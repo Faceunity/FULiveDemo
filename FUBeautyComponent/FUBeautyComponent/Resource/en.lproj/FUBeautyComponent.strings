@@ -30,6 +30,8 @@
 
 /// Shape
 "瘦脸" = "Lower Width";
+"自然" = "Natural";
+"返回" = "Back";
 "v脸" = "V Shape";
 "窄脸" = "Upper Width";
 "短脸" = "Short Face";
@@ -162,3 +164,16 @@
 "恢复" = "Restore";
 "取消" = "Cancel";
 "确定" = "Confirm";
+"提拉" = "Lift";
+"嘴宽" = "Mouth Width";
+"鼻梁" = "Nose Bridge";
+"鼻尖" = "Nose Tip";
+"嘟嘟唇（3D）" = "3D Plump Lips";
+"长脸" = "Long Face";
+"圆脸" = "Round Face";
+"鹅蛋脸" = "Oval Face";
+"fushi_cc" = "Fuji CC";
+"fushi_nc" = "Fuji NC";
+"fushi_nn" = "Fuji NN";
+"hanxiqingyang" = "K-Beauty Hydro Glow";
+"fashi_fenwu" = "French Pink Mist";
